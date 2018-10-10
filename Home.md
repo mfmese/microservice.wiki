@@ -7,12 +7,18 @@
 # ne için kullanılır?
 
 # Terimler?
-* Circuit Breaker: uygulamaların birbirleri ile veya remote servislerle iş birliğinde iken network splits, timeouts veya aşırı yüklenmesi gidi durumlardan kaynaklanan transient hatalarına bir süre sonra dur demek için kullanılır.
-* * Close: circuit breaker kapalıdır ve tüm requestler başarıyla gerçekleşmektedir.
-* * Open: circuit breaker açılmıştır ve başarısız gerçekleşen requestleri  kendisine set edilen süre kadar kesmiştir.
-* * Half-Open: circuit breaker hatanın hala devam edip etmediğini anlayabilmek için bir kaç requestin gerçekleşmesine izin vermektedir. Eğer hata sona erdi ise modu'nu close, devam ediyor ise open moduna alır.
+## Retry Mechanism: 
+* Uygulamada transient problemler olduğunda tekrar mekanizmasının kurulması ile 2 veya 3 kere işlem tekrarına sokarak başarılı sonuç alınmasını sağlamaktır.
+* web kaynaklı bir transient hata meydana gelirse işlem 5'er saniye ile 3 kez tekrarlanır.
 
-* Retry Mechanism: 
-* Fallback : 
+## Circuit Breaker: 
+uygulamaların birbirleri ile veya remote servislerle iş birliğinde iken network splits, timeouts veya aşırı yüklenmesi gidi durumlardan kaynaklanan transient hatalarına bir süre sonra dur demek için kullanılır.
+* **Close:** circuit breaker kapalıdır ve tüm requestler başarıyla gerçekleşmektedir.
+* **Open:** circuit breaker açılmıştır ve başarısız gerçekleşen requestleri  kendisine set edilen süre kadar kesmiştir.
+* **Half-Open:** circuit breaker hatanın hala devam edip etmediğini anlayabilmek için bir kaç requestin gerçekleşmesine izin vermektedir. Eğer hata sona erdi ise modu'nu close, devam ediyor ise open moduna alır.
+
+## Fallback : 
+* Bir backup stratejisi diyebiliriz. 
+* Uygulamanın retry mekanizmalarına girmesine rağmen hala hata almaya devam ediyorsa Fallback mekanizması tanımlanması gerekmektedir.
 
 # Uygulama
