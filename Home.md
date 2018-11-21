@@ -1,6 +1,15 @@
 # nedir?
-* Bütün sistem akışının tek bir hatadan tamamen etkilenmesi kısmen önlemek.
-* Monolith uygulamalarda yaşanan hatalarda uygulamanın tamamen cevap vermemesi, network split'ler veya efectif olarak resourceların kullanılamaması sorunlarına çözüm olarka microservis mimarileri geliştirilmiştir.
+* Bir tür mimari yazılım stilidir.
+* Monolitik uygulamalara alternatif olarak tasarlanmıştır.
+* Microservisler tek bir uygulama olarak geliştirilen sistemi bir biri ile iletişim halinde olan ve bağımsız olarak çalışabilen küçük servislere ayırmayı hedeflemektedr. Çalışma şekiller aşağıdaki gibidir;
+* * Bir uygulama oluşturmak için yazılan küçük servislerdir
+* * Her servis birbirinden bağımsız olarak çalışabilmektedir.
+* * Http / rest veya message yolu ile açılan protocoller sayesinde birbiri ile konuşabilmektedir
+* * Birbirinden bağımsız bir şekilde farklı dillerde de (java, .net) geliştirilebilir, deploy edilebilir veya maintain edilebilir.
+* * Business işlemlerini servisler kapsamaktadır. Monolitic de olduğu gibi  class veya packageler kapsamaz.
+* * Servisler bağımsız bir şekilde upgrade edilebilir.
+* Bütün sistem akışının tek bir hatadan tamamen etkilenmesini kısmen önlemek.
+* Monolith uygulamalarda yaşanan hatalarda uygulamanın tamamen cevap vermemesi, network split'ler veya efektif olarak resourceların kullanılamaması sorunlarına çözüm olarak microservis mimarileri geliştirilmiştir.
 * Uygulamaları daha dayanıklı ve esnek (Resilience) yapmaktadır.
 
 
