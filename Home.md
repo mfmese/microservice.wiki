@@ -12,6 +12,28 @@
 * Monolith uygulamalarda yaşanan hatalarda uygulamanın tamamen cevap vermemesi, network split'ler veya efektif olarak resourceların kullanılamaması sorunlarına çözüm olarak microservis mimarileri geliştirilmiştir.
 * Uygulamaları daha dayanıklı ve esnek (Resilience) yapmaktadır.
 
+# ne değildir?
+* SOA gibi değillerdir. SOA birçok enterprise application arasındaki entegrasyonu sağlarken. Microservisler tek bir uygulamanın ayrıştırılmasını sağlar.
+* Microservisler risk ve sakıncalara sahip değildir.
+
+# current trend
+* Twitter moved from Ruby/Ruils monolith to microservices
+* Facebook moved from php to microservices
+* Netflix moved from java to microservices
+
+# Monolithic avantajları?
+* Kavraması kolaydır fakat hazmetmesi kolay değildir.
+* Belirli bir ölçüye kadar test etmesi kolaydır
+* Deploy etmesi kolaydır.
+* Belirli bir ölçüye kadar manage etmesi kolaydır.
+* Belirli bir ölçüde değişiklikleri yönetmek kolaydır.
+* Complexity dil yapısı sayesinde yönetilebilir.
+# Monolithic dezavantajları?
+* Language ve Framework bağımlı durumda bırakır. Gelişmekte olan teknolojileri kullanmaya fırsat tanımaz.
+* Bir developer büyük bir kod bloğunu sindirmesi zordur.
+* Tek bir takım çok büyük bir uygulamayı yönetmesi zordur.
+* Tek bir yerde yapılan değişiklik için tüm uygulamayı deploy etmek zorunda bırakır.
+* Yapılan değişiklikler diğer yapılan değişikliklerden dolayı "held-hostage" rehin bölgesinde tutulur.
 
 # ne için kullanılır?
 
