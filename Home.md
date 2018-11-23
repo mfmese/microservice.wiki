@@ -35,7 +35,51 @@
 * Tek bir yerde yapılan değişiklik için tüm uygulamayı deploy etmek zorunda bırakır.
 * Yapılan değişiklikler diğer yapılan değişikliklerden dolayı "held-hostage" rehin bölgesinde tutulur.
 
-# ne için kullanılır?
+# Microservice
+* Küçük servisler kullanılarak oluşturulur.
+* Tek bir kod tabanından oluşmaz Monolith gibi değildir.
+* Tek bir dil veya framework den oluşmak zorunda değildir.
+* Modülleştirilmesi tek bir dil veya frameework'e bağımlı değildir.
+* servisler lightweight protocoller kullanılarak iletişim sağlar
+* * HTTP, TCP, UDP, Messaging, etc. 
+* * payloads: Json, Bson, xml, protocol buffers, etc.
+* *  Net interface tasarımlarını zorunlu kılar.
+* Servisleri business kabiliyetlerini kapsamaktadır.
+* Yönetmesi kolaydır
+* * Anlaması, test etmesi version alması, deploy etmesi kolaydır.
+* doğru araç, dil ve framework kullanımına olanak sağlar.
+* farklı hız ve ihtiyaçlara göre servisler ayrılabilir.
+* Servisler orkestra edilmez, karografi oluşturur (trafikteki araçlar gibi değildir, trafik ışıklarına göre hareket etmezler. Yol üzerindeki yayalar gibi hareket ederler)
+* Genişletilmesi kolaydır.
+
+# Microservice dezavantajları
+* operasyon tarafında karışıklık artar
+* Servisler hata verip çalışmayabilirler. Circuit breakers ler kullanılır bunun için.
+* Daha fazla monitor edilmeye ihtiyaç duyulur..
+* Dışardan servis çağırmak process method çağırmaktan daha maliyetlidir.
+
+# Microservis kullanımında üstesinden gelinmesi gerekenler
+* Transaction larda ACID (atomicity, consistency, isolation, durability) sağlanmak zorundadır.
+* Özellikleri birden fazla servisten oluşabilir.
+* Serviste değişiklik yapılması üstesinden gelinmesi gereken farklı durumları ortaya çıkartır. 
+* * Servis ilişkileri dikkate alınması gerekmektedir.
+* * yönetim ve version bağımlılığı dikkate alınmalıdır.
+* Module sınırları yeniden düzenlenmelidir.
+
+# Microservis yapısı nasıl olmalı
+* Yazılımcı için özet olabilecek kadar küçük olmalıdır.
+* Küçük bir takım için build edilebilecek ve yönetilebilecek kadar küçük olmalıdır. (Amazon two pizza rule)
+* Dokümanlar okunabilecek ve anlaşılabilecek kadar küçük olmalı
+* Sınırlı sayıda belirsiz secret key olmalıdır.
+* Öngörülebilir ve deneyimlenebilir olmalıdır.
+
+
+# Monolith Microservis olarak nasıl ayrıştırılabilir
+* Business fonksiyonlar dikkate alınmalıdır
+* * Noun-based (catalog, cart, customer)
+* * Verb-based (search, checkout, shipping)
+* * Single responsibility principle
+* * Bounded Context
 
 # Terimler?
 ## Retry Mechanism: 
