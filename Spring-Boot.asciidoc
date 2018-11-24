@@ -46,6 +46,21 @@
 
 ## Thymeleaf
 * pom.xml dependency içerisine spring-boot-starter-thymeleaf eklenir.
+* src/main/resources klasörüne templates adında yeni bir klasör oluştur.
+* templates içerisinde yeni bir index.html dosyası oluştur.
+* Controller içerisinde oluşturmuş olduğun servis return olarak templates deki dosya ismini return yapsın. return "index".
+
+----
+@RequestMapping("/index/{name}")
+public  String welcome(Map model, @PathVariable String name) {
+   model.put("name",name);
+   return "index";
+}
+----
+
+
+
+
 
 ## JSP
 # Spring Data JPA
