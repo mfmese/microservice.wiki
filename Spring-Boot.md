@@ -12,6 +12,17 @@
 * * * spring-boot-starter-test
 * * Bunların dışında maven dependency olarak otomatik gelen bağımlılıklarda bulunur. Bunlar en çok kullanılan 20 kütüphanedir. Örn; mochito, junit, etc.
 * Dependency hierarchy tabında tüm bağımlılıkları categoric olarak görebiliyoruz.
+## Spring Boot çalıştırma
+* mouse sağ tık yapıp "Run As" -> JUnit test ile başlattığımızda spring boot ait test kütüphanesi çalışarak yazılmış testler çalışır.
+* mouse sağ tık yapıp "Run As" -> Spring Boot App tıklarsak. spring boot projesi çalıştırılır.
+### Çalıştırma sonrası arka planda neler oluyor
+* public static void main(String[] args) kod bloğu çalıştırılır. 
+* * Spring Framework reference documentation (java based configuration) belirtilen configurasyonlar çalıştırılmış olur.
+* @SpringBootApplication main üzerinden çalıştırılır. Bu anotation sayesinde arka planda 3 farkı configurasyon çalışmış olur.
+* * Combination of @Configuration (configuration dosyalarını belirler ve java beans dosyalarını belirler.
+* * @ComponentScan (@Components içerisinde bulunan dosyaları tarar)
+* * @EnableAutoConfiguration (runtime da springboot configurasyonlarını yükler. ApplicationContext ve class pathlerini ayarlar. Intellignet defaults bağlı olan kayıp beans dosyalarını oluşturur)
+
 
 # web Applicatins with Boot
 ## Thymeleaf
