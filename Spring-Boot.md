@@ -22,7 +22,7 @@
 * * Combination of @Configuration (configuration dosyalarını belirler ve java beans dosyalarını belirler.
 * * @ComponentScan (@Components içerisinde bulunan dosyaları tarar)
 * * @EnableAutoConfiguration (runtime da springboot configurasyonlarını yükler. ApplicationContext ve class pathlerini ayarlar. Intellignet defaults bağlı olan kayıp beans dosyalarını oluşturur)
-## Spring Boot Web
+# Spring Boot Web
 * spring-boot-starter-web dependency olarak eklenir.
 * * dependency eklenmesi ile spring-web, spring-mvc jars eklenmiş olur.
 * * Tomcat jars eklenmiş olur.
@@ -34,9 +34,19 @@
 * * MVC beans otomatik olarak oluşturulur.
 * * * DispatcherServlet, HandlerMappings, Adapters, ViewResolvers eklenir.
 * * * Tomcat instace başlatılır.
+* Spring MVC birçok view opsiyonunu desteklemektedir.
+* JSP, Freemarker, Velocity ve Thymeleaf kullanmak kolaydır.
+* Boot otomatk olarak yapılır.
+### JAR dan WAR'a dönüştürmek
+* pom xml içerisinde packaging jar yerine war değiştirmek gerekiyor
+* SpringBootServletInitializer olarak extend etmek gerekiyor.
+* * public class Application extends SpringBootServletInitializer{}
+* app server'a deployment yapmak.
+* * url http://localhost:8080/<app>/ olarak görüntülenir.
 
-# web Applicatins with Boot
 ## Thymeleaf
+* pom.xml dependency içerisine spring-boot-starter-thymeleaf eklenir.
+
 ## JSP
 # Spring Data JPA
 # Spring Data Rest
