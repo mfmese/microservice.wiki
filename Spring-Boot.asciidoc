@@ -58,11 +58,11 @@ public  String welcome(Map model, @PathVariable String name) {
 }
 ----
 
-
-
-
-
 ## JSP
+* JSP web-relative klasörlerine yerleştirin
+* spring.mvc.view.prefix/spring.mvc.view.suffix olarak değiştirin.
+* thymeleaf starter pom.xml den silin
+
 # Spring Data JPA
 # Spring Data Rest
 
